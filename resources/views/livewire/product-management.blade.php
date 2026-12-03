@@ -53,7 +53,8 @@
                     class="block w-full py-2 px-3 border border-sage-300 rounded-xl text-xs text-sage-900 bg-white focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-sage-500">
                     <option value="">Semua Kategori</option>
                     @foreach($categories as $cat)
-    <option value="{{ is_array($cat) ? ($cat['name'] ?? $cat['id'] ?? '') : $cat }}">{{ is_array($cat) ? ($cat['name'] ?? '') : $cat }}</option>
+    @php $catName = is_array($cat) ? ($cat['name'] ?? '') : (is_object($cat) ? $cat->name : $cat); @endphp
+    <option value="{{ $catName }}">{{ $catName }}</option>
 @endforeach
                 </select>
             </div>
@@ -281,8 +282,8 @@
                                         class="w-full px-3 py-2 border rounded-xl text-sage-900 text-xs focus:ring-2 focus:ring-sage-500 focus:outline-none {{ $errors->has('category') ? 'border-rose-400' : 'border-sage-300' }}"
                                         placeholder="Pilih atau ketik kategori">
                                     <datalist id="categorySuggestions">
-                                        @foreach($categories as $cat)
-                                            <option value="{{ $cat->name }}"></option>
+                                       @foreach($categories as $cat)
+                                         <option value="{{ is_array($cat) ? ($cat['name'] ?? '') : (is_object($cat) ? $cat->name : $cat) }}"></option>
                                         @endforeach
                                     </datalist>
                                     @error('category') <span class="text-rose-600 text-[11px] mt-1 block">{{ $message }}</span> @enderror

@@ -18,7 +18,7 @@ class ProductManagement extends Component
     public string $selectedCategory = '';
     public string $selectedStatus = '';
     public bool $filterLowStock = false;
-    public int $perPage = 8;
+    public int $perPage = 50;
 
     // Form inputs
     public ?int $productId = null;
